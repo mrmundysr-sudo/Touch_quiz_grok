@@ -25,8 +25,8 @@ class Repository(private val db: AppDatabase) {
                 projectId = e.projectId,
                 questionText = e.questionText,
                 answerText = e.answerText,
-                choices = json.decodeFromString(e.choicesJson),
-                correctIndices = json.decodeFromString(e.correctIndicesJson),
+                choices = json.decodeFromString<List<String>>(e.choicesJson),
+                correctIndices = json.decodeFromString<List<Int>>(e.correctIndicesJson),
                 explanation = e.explanation,
                 type = QuestionType.valueOf(e.type),
                 included = e.included,
@@ -47,8 +47,8 @@ class Repository(private val db: AppDatabase) {
             projectId = q.projectId,
             questionText = q.questionText,
             answerText = q.answerText,
-            choicesJson = json.encodeToString(q.choices),
-            correctIndicesJson = json.encodeToString(q.correctIndices),
+            choicesJson = json.encodeToString<List<String>>(q.choices),
+            correctIndicesJson = json.encodeToString<List<Int>>(q.correctIndices),
             explanation = q.explanation,
             type = q.type.name,
             included = q.included,
@@ -74,7 +74,7 @@ class Repository(private val db: AppDatabase) {
     }
 
     suspend fun exportProject(project: StudyProject, questions: List<StudyQuestion>): String {
-        val export = ProjectExport(project.title, questions.map { it.copy(projectId = "") }) // strip project id for portability
-        return json.encodeToString(export)
+        val export = ProjectExport(project.title, questions.map { it.copy(projectId = "") })
+        return json.encodeToString<ProjectExport>(export)
     }
 }
