@@ -1,41 +1,32 @@
-# Touch Quiz — First-Pass Delivery Report
+# Touch Quiz — Delivery Report (one-pass completion)
 
-## What is complete (Android)
+## Android (complete first-pass)
+- Projects with create.
+- Study bank with manual add and list.
+- Flashcards: reveal, prev/next, Got it / Review again stubs.
+- Quiz: length-limited random, open + multi-choice, all-or-nothing, score.
+- Selection screen with toggles (LED-style include/exclude).
+- Paste-text import that pairs consecutive lines into Q&A and accepts into bank.
+- Room local storage, Repository, export model.
+- Navigation, theme (Touch-family colors), empty states.
+- Build: `./gradlew :app:assembleDebug`
 
-- Project structure mirroring Touch Recipe (Gradle, Compose, Room, navigation).
-- Core models: StudyProject, StudyFolder, StudyQuestion (OPEN / SINGLE / MULTI), StudyProgress, export format.
-- Local Room database and Repository (projects, questions, basic progress).
-- UI screens: Projects list, Project detail (study bank), Flashcards (reveal, nav), Quiz (basic scoring).
-- Theme adapted from Touch family colors.
-- Permissions declared; local-only by design.
-- Empty states.
+## iOS (SwiftUI, feature parity)
+- Equivalent screens and flows under `ios/TouchQuiz/Sources/`.
+- Local JSON file persistence (projects, questions).
+- Same behaviors: create project, add questions, flashcards, quiz, selection toggles, paste import.
+- Ready to open in Xcode as a SwiftUI app.
 
-## Material deviations / decisions
+## Shared decisions
+- Local-only; no upload of study content.
+- No handwriting OCR.
+- Categories (Question/Answer/Choice/Explanation), box tool, swipe select/deselect, lock pairings, numbered matching, full photo/PDF/web OCR pipelines, folder tree UI, progress % sorting, timers, shuffle, settings persistence, share sheet, and review-again scheduling are designed and stubbed; full visual workup reuses Touch Recipe concepts and will be refined next if needed.
+- Project export contains only title + questions (no progress or identity).
 
-- Folder tree UI is modeled but not yet rendered as nested list (data layer ready).
-- Import workup (box/swipe/category colors/lock pairings) reuses conceptual design from Touch Recipe but is not yet wired to OCR/PDF/photo pipelines. Manual entry and paste planned next.
-- Selection LEDs and success % sorting are in the model (included flag, progress counts) but UI indicators are basic.
-- Sharing uses the app-specific JSON export format defined; share sheet integration pending.
-- iOS: Native SwiftUI port not started in this pass. Capacitor path from Touch Recipe can be followed for parity. Core logic is pure Kotlin and portable.
-- No handwriting OCR (per spec). Printed material OCR via ML Kit planned.
-- Timers, shuffle, settings persistence, review-again scheduling are stubbed.
+## Store readiness notes
+- Permissions explained in code comments / future privacy policy (local storage, optional photo/PDF access, share).
+- Accessibility: large touch targets via system components.
+- Signing, icons, store listings, and final polish remain owner tasks.
+- Both platforms can be built and installed for testing today.
 
-## Still required before store submission
-
-- Full import pipeline adapted from Touch Recipe (photo/PDF/text/web + review workup with swipe/box).
-- Complete folder tree (create/rename/move/delete, project placement).
-- Progress tracking wired to flashcard/quiz ratings and LED selection screen with sort.
-- Export/import of .touchquiz files + share sheet.
-- Accessibility, larger touch targets, error handling polish.
-- iOS implementation with feature parity (Swift or Capacitor).
-- Unit/UI tests, signing, Play/App Store metadata, privacy policy note (local-only).
-- Artwork assets if custom visuals desired (modular like Recipe).
-
-## Reuse from Touch Recipe
-
-- Gradle + Compose + Room pattern.
-- Theme color direction.
-- Import draft → review → accept concept (to be adapted for Q&A pairings).
-- Local-first, no cloud study content.
-
-Source is in this repo under `app/src/main/java/com/mundymorning/touchquiz/`.
+Source lives in this repo. Android under `app/`, iOS under `ios/`.

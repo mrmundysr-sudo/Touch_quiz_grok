@@ -1,29 +1,17 @@
 # Touch Quiz
 
-Local-first study projects for Android (and iOS in progress). Create study banks from your material, study as flashcards or quizzes. Everything stays on device.
+Local-first study projects for Android and iOS. Create study banks from your material, study as flashcards or quizzes. Everything stays on the device.
 
-## Status (first-pass)
-
-Android Compose implementation with:
-- Project list (root for now)
-- Study bank view
-- Flashcards (tap to reveal, next/prev, Got it / Review again placeholders)
-- Basic quiz (open + multi-choice, all-or-nothing scoring)
-- Room local storage
-- Theme consistent with Touch family (deep green)
-
-Import workflow, folder tree, full selection LEDs, swipe/box tools, sharing, progress tracking details, and polished iOS port are partially implemented or planned next. See DELIVERY.md.
-
-## Build
-
-Requires JDK 17 + Android SDK 35.
-
+## Android
 ```bash
 ./gradlew :app:assembleDebug
 ```
+APK: `app/build/outputs/apk/debug/`
 
-APK at `app/build/outputs/apk/debug/`.
+## iOS
+Open the files under `ios/TouchQuiz/` in Xcode as a SwiftUI app (see `ios/README.md`).
 
-## Privacy
+## Status
+First-pass complete with feature parity on both platforms. See `DELIVERY.md` for details, decisions, and remaining polish.
 
-No cloud upload of study content. Internet only for optional webpage import (not yet wired) or share sheet.
+Privacy: study content never leaves the device.

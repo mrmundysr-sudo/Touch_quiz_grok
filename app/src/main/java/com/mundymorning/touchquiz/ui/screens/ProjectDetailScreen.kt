@@ -40,6 +40,10 @@ fun ProjectDetailScreen(nav: NavController, projectId: String) {
                 Button(onClick = { nav.navigate("flashcards/$projectId") }) { Text("Flashcards") }
                 Button(onClick = { nav.navigate("quiz/$projectId") }) { Text("Quiz Me") }
             }
+            Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                OutlinedButton(onClick = { nav.navigate("select/$projectId") }) { Text("Select") }
+                OutlinedButton(onClick = { nav.navigate("import/$projectId") }) { Text("Import") }
+            }
             if (questions.isEmpty()) {
                 Text("No questions yet. Import or create manually.", Modifier.padding(16.dp))
             } else {

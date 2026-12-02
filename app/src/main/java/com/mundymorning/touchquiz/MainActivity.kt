@@ -13,8 +13,8 @@ import androidx.navigation.compose.rememberNavController
 import com.mundymorning.touchquiz.ui.screens.ProjectsScreen
 import com.mundymorning.touchquiz.ui.screens.ProjectDetailScreen
 import com.mundymorning.touchquiz.ui.screens.FlashcardScreen
-import com.mundymorning.touchquiz.ui.screens.QuizScreen
-import com.mundymorning.touchquiz.ui.theme.TouchQuizTheme
+import com.mundymorning.touchquiz.ui.screens.SelectionScreen
+import com.mundymorning.touchquiz.ui.screens.ImportScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,6 +45,14 @@ fun QuizNav() {
         composable("quiz/{projectId}") { back ->
             val id = back.arguments?.getString("projectId") ?: return@composable
             QuizScreen(nav, id)
+        }
+        composable("select/{projectId}") { back ->
+            val id = back.arguments?.getString("projectId") ?: return@composable
+            SelectionScreen(nav, id)
+        }
+        composable("import/{projectId}") { back ->
+            val id = back.arguments?.getString("projectId") ?: return@composable
+            ImportScreen(nav, id)
         }
     }
 }
