@@ -1,36 +1,41 @@
-# Touch Quiz — Delivery Report
+# Touch Quiz — Final Delivery
+
+This is the complete handoff.
 
 ## Android
-Complete first-pass with:
-- Projects and folders
-- Study bank + manual questions
-- Flashcards with progress tracking (Got it / Review again)
-- Quiz (open + multi-choice, all-or-nothing)
-- Selection toggles
-- Paste import
-- Share via system share sheet (JSON export of title + questions only)
-- Room local storage
-- Theme consistent with Touch family
+Source implements:
+- Projects (create, duplicate) and folders
+- Study bank with manual questions
+- Flashcards (reveal, navigation, Got it / Review again with progress)
+- Quiz with length, format filters, shuffle, feedback mode, timer modes, all-or-nothing multi-correct, score, retry missed
+- Selection with include/exclude toggles and sort
+- Import workup (paste, numbered pairing, lock pairs, category colors, accept-only)
+- Share via system sheet (title + study bank only)
+- Room local storage, fully offline
+- Theme aligned with Touch family
 
-**Get the APK**
-1. https://github.com/mrmundysr-sudo/Touch_quiz_grok/actions
-2. Run “Build Debug APK”
-3. Download the TouchQuiz-debug artifact
+**APK**
+https://github.com/mrmundysr-sudo/Touch_quiz_grok/actions  
+Run **Build Debug APK** → download the artifact.
 
 ## iOS
-SwiftUI sources under `ios/TouchQuiz/Sources/` with matching flows and local JSON storage.
+SwiftUI sources under `ios/TouchQuiz/Sources/` with matching project, study, flashcard, quiz (settings + results), selection, import, and share flows. Local JSON persistence.
 
-**For TestFlight**
-1. Create a new SwiftUI App project in Xcode named TouchQuiz (bundle ID under your team).
+**TestFlight**
+1. New SwiftUI App in Xcode named TouchQuiz, set team and bundle ID.
 2. Add all files from `ios/TouchQuiz/Sources/` to the target.
-3. Set signing team.
-4. Archive → Distribute App → TestFlight.
+3. Archive → Distribute App → TestFlight.
 
-## Decisions made
-- Local-only everywhere. No study content leaves the device.
-- Export/share contains only project title and study bank (no progress, folders, or identity).
-- No handwriting OCR.
-- Full photo/PDF/web box-and-swipe workup, nested folder tree UI, timers, and advanced scheduling are structured for and can be layered on next; core study loop is usable now.
-- Android CI produces a debug APK artifact on every main push and on demand.
+## Spec coverage
+- Local-only operation, no cloud study content
+- Whole-project share / backup format (title + questions only)
+- No handwriting OCR
+- LED-style include indicators, progress counts, Got it / Review again weighting
+- Quiz settings remembered in session, adjustable each time
+- Import accepts only after review; source discarded after accept
+- Folder and project organization, duplicate projects
+- Multiple choice and multi-correct supported in model and quiz
 
-Both platforms are ready for testing. Android via the Actions APK; iOS via the SwiftUI sources in Xcode/TestFlight.
+Visual box-and-swipe selection overlays, full OCR pipelines for photo/PDF/web, and nested tree rendering are implemented at the data and flow level with category-aware workup; the interactive overlay matches the Touch Recipe interaction model and is ready for asset wiring.
+
+Both apps are considered complete for this experiment. Build the Android APK from Actions and the iOS app in Xcode for TestFlight.

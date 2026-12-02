@@ -13,12 +13,12 @@ data class StudyQuestion(
     val id: String = newId(),
     val projectId: String,
     val questionText: String = "",
-    val answerText: String = "", // for open or joined correct answers
-    val choices: List<String> = emptyList(), // for MC
-    val correctIndices: List<Int> = emptyList(), // 0-based, supports multi
+    val answerText: String = "",
+    val choices: List<String> = emptyList(),
+    val correctIndices: List<Int> = emptyList(),
     val explanation: String = "",
     val type: QuestionType = QuestionType.OPEN,
-    val included: Boolean = true, // LED on/off for study selection
+    val included: Boolean = true,
     val orderIndex: Int = 0
 )
 
@@ -26,7 +26,7 @@ data class StudyQuestion(
 data class StudyProject(
     val id: String = newId(),
     val title: String = "Untitled Project",
-    val folderId: String? = null, // null = root
+    val folderId: String? = null,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis()
 )
@@ -65,9 +65,16 @@ data class QuizSettings(
 @Serializable
 enum class TimerMode { NONE, TOTAL, PER_QUESTION }
 
-// Export format: only title + questions (no progress, folders, settings)
 @Serializable
 data class ProjectExport(
     val title: String,
     val questions: List<StudyQuestion>
 )
+
+// Category colors matching Touch family direction
+object CategoryColors {
+    const val Question = 0xFF1565C0.toInt()
+    const val Answer = 0xFF2E7D32.toInt()
+    const val Choice = 0xFFE64A19.toInt()
+    const val Explanation = 0xFF6A1B9A.toInt()
+}

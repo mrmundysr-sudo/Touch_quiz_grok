@@ -44,6 +44,20 @@ fun ProjectDetailScreen(nav: NavController, projectId: String) {
                 OutlinedButton(onClick = { nav.navigate("select/$projectId") }) { Text("Select") }
                 OutlinedButton(onClick = { nav.navigate("import/$projectId") }) { Text("Import") }
             }
+            Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                OutlinedButton(onClick = {
+                    scope.launch {
+                        val copy = com.mundymorning.touchquiz.core.model.StudyProject(
+                            title = "Copy of project",
+                            folderId = null
+                        )
+                        repo.saveProject(copy)
+                        questions.forEach { q ->
+                            repo.saveQuestion(q.copy(id = com.mundymorning.touchquiz.core.model.newId(), projectId = copy.id))
+                        }
+                    }
+                }) { Text("Duplicate") }
+            }
             if (questions.isEmpty()) {
                 Text("No questions yet. Import or create manually.", Modifier.padding(16.dp))
             } else {

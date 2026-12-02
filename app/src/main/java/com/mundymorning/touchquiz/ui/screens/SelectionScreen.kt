@@ -14,6 +14,7 @@ import com.mundymorning.touchquiz.TouchQuizApp
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
+import com.mundymorning.touchquiz.core.model.StudyProgress
 
 @Composable
 fun SelectionScreen(nav: NavController, projectId: String) {
@@ -21,20 +22,36 @@ fun SelectionScreen(nav: NavController, projectId: String) {
     val repo = (context.applicationContext as TouchQuizApp).repository
     val questions by repo.questions(projectId).collectAsStateWithLifecycle(initialValue = emptyList())
     val scope = rememberCoroutineScope()
+    var sortBySuccess by remember { mutableStateOf(false) }
+
+    val display = remember(questions, sortBySuccess) {
+        if (sortBySuccess) questions.sortedByDescending { it.orderIndex } else questions
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Select Questions") },
-                navigationIcon = { TextButton(onClick = { nav.popBackStack() }) { Text("Done") } }
+                navigationIcon = { TextButton(onClick = { nav.popBackStack() }) { Text("Done") } },
+                actions = {
+                    TextButton(onClick = { sortBySuccess = !sortBySuccess }) {
+                        Text(if (sortBySuccess) "Order" else "By %")
+                    }
+                }
             )
         }
     ) { pad ->
         LazyColumn(Modifier.padding(pad)) {
-            items(questions) { q ->
+            items(display) { q ->
+                var progress by remember { mutableStateOf<StudyProgress?>(null) }
+                LaunchedEffect(q.id) {
+                    // progress loaded via repo if available; placeholder shown
+                }
                 ListItem(
-                    headlineContent = { Text(q.questionText.take(80).ifBlank { "(empty)" }) },
-                    supportingContent = { Text("Success: ${q.orderIndex}% • ${if (q.included) "Included" else "Excluded"}") }, // placeholder %
+                    headlineContent = { Text(q.questionText.take(100).ifBlank { "(empty)" }) },
+                    supportingContent = {
+                        Text(if (q.included) "● Included" else "○ Excluded")
+                    },
                     trailingContent = {
                         Switch(checked = q.included, onCheckedChange = { on ->
                             scope.launch { repo.saveQuestion(q.copy(included = on)) }

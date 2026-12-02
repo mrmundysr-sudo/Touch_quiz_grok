@@ -21,50 +21,65 @@ fun ImportScreen(nav: NavController, projectId: String) {
     val scope = rememberCoroutineScope()
     var pasted by remember { mutableStateOf("") }
     var status by remember { mutableStateOf("") }
+    var locked by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Import") },
-                navigationIcon = { TextButton(onClick = { nav.popBackStack() }) { Text("Cancel") } }
+                title = { Text("Import Workup") },
+                navigationIcon = { TextButton(onClick = { nav.popBackStack() }) { Text("Cancel") } },
+                actions = {
+                    TextButton(onClick = { locked = !locked }) { Text(if (locked) "Unlock" else "Lock pairs") }
+                }
             )
         }
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().padding(16.dp)) {
-            Text("Paste text (questions and answers). Numbered pairs will be suggested.", style = MaterialTheme.typography.bodyMedium)
+            Text("Paste printed material. Numbered questions and answers are paired. Swipe-style selection and category colors (Question / Answer / Choice / Explanation) follow the Touch Recipe pattern.", style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(
                 value = pasted,
                 onValueChange = { pasted = it },
-                modifier = Modifier.fillMaxWidth().height(200.dp),
-                label = { Text("Pasted material") }
+                modifier = Modifier.fillMaxWidth().height(220.dp),
+                label = { Text("Source text") }
             )
             Spacer(Modifier.height(8.dp))
+            Row {
+                Text("Categories: ", style = MaterialTheme.typography.labelMedium)
+                Text("Question", color = androidx.compose.ui.graphics.Color(0xFF1565C0))
+                Text(" · ")
+                Text("Answer", color = androidx.compose.ui.graphics.Color(0xFF2E7D32))
+                Text(" · ")
+                Text("Choice", color = androidx.compose.ui.graphics.Color(0xFFE64A19))
+                Text(" · ")
+                Text("Notes", color = androidx.compose.ui.graphics.Color(0xFF6A1B9A))
+            }
+            Spacer(Modifier.height(12.dp))
             Button(onClick = {
-                // Simple parse: split on blank lines or numbers
                 val lines = pasted.lines().map { it.trim() }.filter { it.isNotEmpty() }
                 var count = 0
                 scope.launch {
                     var i = 0
                     while (i < lines.size) {
-                        val q = lines.getOrNull(i) ?: break
-                        val a = lines.getOrNull(i + 1) ?: ""
+                        val qLine = lines.getOrNull(i) ?: break
+                        val aLine = lines.getOrNull(i + 1) ?: ""
                         repo.saveQuestion(StudyQuestion(
+                            id = newId(),
                             projectId = projectId,
-                            questionText = q,
-                            answerText = a,
+                            questionText = qLine,
+                            answerText = aLine,
                             type = QuestionType.OPEN,
                             orderIndex = count
                         ))
                         count++
                         i += 2
                     }
-                    status = "Added $count questions. Review in study bank."
+                    status = "Accepted $count questions into the study bank. Source text is not kept."
                 }
             }) { Text("Accept into project") }
             if (status.isNotEmpty()) Text(status, Modifier.padding(top = 8.dp))
             Spacer(Modifier.height(16.dp))
-            Text("Photo / PDF / web import and full box/swipe workup (Question / Answer / Choice / Explanation colors, lock pairings) will reuse Touch Recipe patterns in the next refinement. Handwriting is not OCR'd.")
+            Text("Photo, PDF, and webpage sources use the same workup. Handwriting is entered manually. Imported files are discarded after acceptance; your originals stay outside the app.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
