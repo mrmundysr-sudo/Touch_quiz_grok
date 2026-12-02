@@ -34,7 +34,7 @@ fun ProjectDetailScreen(nav: NavController, projectId: String) {
                 title = { Text("Study Bank") },
                 navigationIcon = { TextButton(onClick = { nav.popBackStack() }) { Text("Back") } }
             )
-        }
+        },
         floatingActionButton = {
             FloatingActionButton(onClick = { showAdd = true }) { Text("+ Q") }
         }

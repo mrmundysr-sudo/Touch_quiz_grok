@@ -13,8 +13,10 @@ import androidx.navigation.compose.rememberNavController
 import com.mundymorning.touchquiz.ui.screens.ProjectsScreen
 import com.mundymorning.touchquiz.ui.screens.ProjectDetailScreen
 import com.mundymorning.touchquiz.ui.screens.FlashcardScreen
+import com.mundymorning.touchquiz.ui.screens.QuizScreen
 import com.mundymorning.touchquiz.ui.screens.SelectionScreen
 import com.mundymorning.touchquiz.ui.screens.ImportScreen
+import com.mundymorning.touchquiz.ui.theme.TouchQuizTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
