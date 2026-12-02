@@ -6,19 +6,23 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
+import com.mundymorning.touchquiz.TouchQuizApp
 import com.mundymorning.touchquiz.core.model.StudyQuestion
 import com.mundymorning.touchquiz.core.model.newId
 import com.mundymorning.touchquiz.core.model.QuestionType
+import com.mundymorning.touchquiz.core.model.StudyProject
 
 @Composable
 fun ProjectDetailScreen(nav: NavController, projectId: String) {
     val context = LocalContext.current
     val repo = (context.applicationContext as TouchQuizApp).repository
+    val questions by repo.questions(projectId).collectAsStateWithLifecycle(initialValue = emptyList())
     val scope = rememberCoroutineScope()
     var showAdd by remember { mutableStateOf(false) }
     var qText by remember { mutableStateOf("") }
