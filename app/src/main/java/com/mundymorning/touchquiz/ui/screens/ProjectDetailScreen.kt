@@ -9,14 +9,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import com.mundymorning.touchquiz.TouchQuizApp
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import com.mundymorning.touchquiz.core.model.StudyQuestion
+import com.mundymorning.touchquiz.core.model.newId
+import com.mundymorning.touchquiz.core.model.QuestionType
 
 @Composable
 fun ProjectDetailScreen(nav: NavController, projectId: String) {
     val context = LocalContext.current
     val repo = (context.applicationContext as TouchQuizApp).repository
-    val questions by repo.questions(projectId).collectAsStateWithLifecycle(initialValue = emptyList())
+    val scope = rememberCoroutineScope()
+    var showAdd by remember { mutableStateOf(false) }
+    var qText by remember { mutableStateOf("") }
+    var aText by remember { mutableStateOf("") }
 
     Scaffold(
         topBar = {
@@ -24,6 +30,9 @@ fun ProjectDetailScreen(nav: NavController, projectId: String) {
                 title = { Text("Study Bank") },
                 navigationIcon = { TextButton(onClick = { nav.popBackStack() }) { Text("Back") } }
             )
+        }
+        floatingActionButton = {
+            FloatingActionButton(onClick = { showAdd = true }) { Text("+ Q") }
         }
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
@@ -45,5 +54,38 @@ fun ProjectDetailScreen(nav: NavController, projectId: String) {
                 }
             }
         }
+    }
+
+    if (showAdd) {
+        AlertDialog(
+            onDismissRequest = { showAdd = false },
+            title = { Text("Add Question") },
+            text = {
+                Column {
+                    OutlinedTextField(value = qText, onValueChange = { qText = it }, label = { Text("Question") })
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(value = aText, onValueChange = { aText = it }, label = { Text("Answer") })
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (qText.isNotBlank()) {
+                        scope.launch {
+                            repo.saveQuestion(StudyQuestion(
+                                projectId = projectId,
+                                questionText = qText.trim(),
+                                answerText = aText.trim(),
+                                type = QuestionType.OPEN,
+                                orderIndex = questions.size
+                            ))
+                        }
+                    }
+                    showAdd = false
+                    qText = ""
+                    aText = ""
+                }) { Text("Add") }
+            },
+            dismissButton = { TextButton(onClick = { showAdd = false }) { Text("Cancel") } }
+        )
     }
 }
