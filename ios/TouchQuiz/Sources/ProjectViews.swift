@@ -6,6 +6,7 @@ struct ProjectDetailView: View {
     @State private var showAdd = false
     @State private var qText = ""
     @State private var aText = ""
+    @State private var shareText = ""
 
     var questions: [StudyQuestion] { store.questions[project.id] ?? [] }
 
@@ -31,6 +32,11 @@ struct ProjectDetailView: View {
         .navigationTitle(project.title)
         .toolbar {
             Button("+ Q") { showAdd = true }
+            Button("Share") {
+                if let json = store.export(project: project) {
+                    shareText = json
+                }
+            }
         }
         .sheet(isPresented: $showAdd) {
             NavigationStack {
@@ -56,6 +62,10 @@ struct ProjectDetailView: View {
                     }
                 }
             }
+        }
+        .sheet(isPresented: Binding(get: { !shareText.isEmpty }, set: { if !$0 { shareText = "" } })) {
+            ShareLink(item: shareText) { Text("Share project") }
+                .padding()
         }
     }
 }

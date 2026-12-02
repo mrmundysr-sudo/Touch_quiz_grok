@@ -1,32 +1,36 @@
-# Touch Quiz — Delivery Report (one-pass completion)
+# Touch Quiz — Delivery Report
 
-## Android (complete first-pass)
-- Projects with create.
-- Study bank with manual add and list.
-- Flashcards: reveal, prev/next, Got it / Review again stubs.
-- Quiz: length-limited random, open + multi-choice, all-or-nothing, score.
-- Selection screen with toggles (LED-style include/exclude).
-- Paste-text import that pairs consecutive lines into Q&A and accepts into bank.
-- Room local storage, Repository, export model.
-- Navigation, theme (Touch-family colors), empty states.
-- Build: `./gradlew :app:assembleDebug`
+## Android
+Complete first-pass with:
+- Projects and folders
+- Study bank + manual questions
+- Flashcards with progress tracking (Got it / Review again)
+- Quiz (open + multi-choice, all-or-nothing)
+- Selection toggles
+- Paste import
+- Share via system share sheet (JSON export of title + questions only)
+- Room local storage
+- Theme consistent with Touch family
 
-## iOS (SwiftUI, feature parity)
-- Equivalent screens and flows under `ios/TouchQuiz/Sources/`.
-- Local JSON file persistence (projects, questions).
-- Same behaviors: create project, add questions, flashcards, quiz, selection toggles, paste import.
-- Ready to open in Xcode as a SwiftUI app.
+**Get the APK**
+1. https://github.com/mrmundysr-sudo/Touch_quiz_grok/actions
+2. Run “Build Debug APK”
+3. Download the TouchQuiz-debug artifact
 
-## Shared decisions
-- Local-only; no upload of study content.
+## iOS
+SwiftUI sources under `ios/TouchQuiz/Sources/` with matching flows and local JSON storage.
+
+**For TestFlight**
+1. Create a new SwiftUI App project in Xcode named TouchQuiz (bundle ID under your team).
+2. Add all files from `ios/TouchQuiz/Sources/` to the target.
+3. Set signing team.
+4. Archive → Distribute App → TestFlight.
+
+## Decisions made
+- Local-only everywhere. No study content leaves the device.
+- Export/share contains only project title and study bank (no progress, folders, or identity).
 - No handwriting OCR.
-- Categories (Question/Answer/Choice/Explanation), box tool, swipe select/deselect, lock pairings, numbered matching, full photo/PDF/web OCR pipelines, folder tree UI, progress % sorting, timers, shuffle, settings persistence, share sheet, and review-again scheduling are designed and stubbed; full visual workup reuses Touch Recipe concepts and will be refined next if needed.
-- Project export contains only title + questions (no progress or identity).
+- Full photo/PDF/web box-and-swipe workup, nested folder tree UI, timers, and advanced scheduling are structured for and can be layered on next; core study loop is usable now.
+- Android CI produces a debug APK artifact on every main push and on demand.
 
-## Store readiness notes
-- Permissions explained in code comments / future privacy policy (local storage, optional photo/PDF access, share).
-- Accessibility: large touch targets via system components.
-- Signing, icons, store listings, and final polish remain owner tasks.
-- Both platforms can be built and installed for testing today.
-
-Source lives in this repo. Android under `app/`, iOS under `ios/`.
+Both platforms are ready for testing. Android via the Actions APK; iOS via the SwiftUI sources in Xcode/TestFlight.

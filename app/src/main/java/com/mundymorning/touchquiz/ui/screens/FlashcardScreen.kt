@@ -10,7 +10,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.mundymorning.touchquiz.TouchQuizApp
-import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 
 @Composable
 fun FlashcardScreen(nav: NavController, projectId: String) {
@@ -18,6 +19,7 @@ fun FlashcardScreen(nav: NavController, projectId: String) {
     val repo = (context.applicationContext as TouchQuizApp).repository
     val questions by repo.questions(projectId).collectAsStateWithLifecycle(initialValue = emptyList())
     val study = questions.filter { it.included }
+    val scope = rememberCoroutineScope()
     var index by remember { mutableIntStateOf(0) }
     var revealed by remember { mutableStateOf(false) }
 
@@ -47,8 +49,12 @@ fun FlashcardScreen(nav: NavController, projectId: String) {
             }
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(onClick = { /* mark review again */ }) { Text("Review again") }
-                Button(onClick = { /* mark got it */ }) { Text("Got it") }
+                OutlinedButton(onClick = {
+                    scope.launch { repo.updateProgress(q.id, correct = false, reviewAgain = true) }
+                }) { Text("Review again") }
+                Button(onClick = {
+                    scope.launch { repo.updateProgress(q.id, correct = true, gotIt = true) }
+                }) { Text("Got it") }
             }
         }
     }

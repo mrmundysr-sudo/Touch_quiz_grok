@@ -1,17 +1,12 @@
 # Touch Quiz
 
-Local-first study projects for Android and iOS. Create study banks from your material, study as flashcards or quizzes. Everything stays on the device.
+Local-first study projects for Android and iOS.
 
-## Android
-```bash
-./gradlew :app:assembleDebug
-```
-APK: `app/build/outputs/apk/debug/`
+## Android APK
+Actions → Build Debug APK → download the artifact.  
+Or build locally: `./gradlew :app:assembleDebug`
 
-## iOS
-Open the files under `ios/TouchQuiz/` in Xcode as a SwiftUI app (see `ios/README.md`).
+## iOS / TestFlight
+Add the files under `ios/TouchQuiz/Sources/` to a new SwiftUI Xcode project, sign, and archive to TestFlight. See `ios/README.md`.
 
-## Status
-First-pass complete with feature parity on both platforms. See `DELIVERY.md` for details, decisions, and remaining polish.
-
-Privacy: study content never leaves the device.
+See `DELIVERY.md` for full status.
